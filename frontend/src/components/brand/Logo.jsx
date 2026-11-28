@@ -36,12 +36,24 @@ export const LogoIcon = ({ size = 28, className = '' }) => {
   );
 };
 
-export const Logo = ({ size = 'md', subtitle = 'Enterprise Cloud', className = '' }) => {
+export const Logo = ({
+  size = 'md',
+  subtitle = 'Enterprise Cloud',
+  variant = 'sidebar', // 'sidebar' (for dark navy background) | 'header' (for navbar/surface)
+  className = ''
+}) => {
   const iconSize = size === 'sm' ? 22 : size === 'lg' ? 36 : 28;
   const titleSize = size === 'sm' ? '0.95rem' : size === 'lg' ? '1.35rem' : '1.1rem';
 
+  const isHeader = variant === 'header';
+  const titleColor = isHeader ? 'var(--text-primary)' : '#ffffff';
+  const subtitleColor = isHeader ? 'var(--text-muted)' : 'var(--color-sky-blue)';
+
   return (
-    <div className={`flex items-center gap-2.5 ${className}`.trim()}>
+    <div
+      className={`flex items-center gap-2 sm:gap-2.5 ${className}`.trim()}
+      style={{ minWidth: 0, flexShrink: 0 }}
+    >
       <div
         style={{
           width: iconSize + 8,
@@ -53,20 +65,30 @@ export const Logo = ({ size = 'md', subtitle = 'Enterprise Cloud', className = '
           justifyContent: 'center',
           boxShadow: '0 2px 8px rgba(33, 158, 188, 0.4)',
           border: '1px solid var(--color-sky-blue)',
+          flexShrink: 0,
         }}
       >
         <LogoIcon size={iconSize} />
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
+          whiteSpace: 'nowrap',
+          userSelect: 'none',
+        }}
+      >
         <span
           style={{
             fontSize: titleSize,
             fontWeight: 800,
             letterSpacing: '-0.02em',
             lineHeight: 1.15,
-            color: '#ffffff',
+            color: titleColor,
             fontFamily: 'var(--font-sans)',
+            whiteSpace: 'nowrap',
           }}
         >
           ShopLite
@@ -78,8 +100,11 @@ export const Logo = ({ size = 'md', subtitle = 'Enterprise Cloud', className = '
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
-              color: 'var(--color-sky-blue)',
+              color: subtitleColor,
               lineHeight: 1.2,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
             }}
           >
             {subtitle}

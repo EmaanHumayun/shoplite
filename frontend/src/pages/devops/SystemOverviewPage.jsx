@@ -66,7 +66,7 @@ export const SystemOverviewPage = () => {
 
       {/* Central Visualizations */}
       <div className="grid grid-cols-3 gap-6" style={{ marginBottom: '1.5rem' }}>
-        <div style={{ gridColumn: 'span 2' }}>
+        <div className="col-span-2">
           <TrafficAreaChart data={TRAFFIC_TREND_DATA} />
         </div>
         <div>

@@ -83,7 +83,7 @@ export const DashboardPage = () => {
 
       {/* Sales Analytics Chart & Inventory Summary */}
       <div className="grid grid-cols-3 gap-6" style={{ marginBottom: '1.5rem' }}>
-        <div style={{ gridColumn: 'span 2' }}>
+        <div className="col-span-2">
           <RevenueOrdersChart data={salesData} />
         </div>
         <div>
