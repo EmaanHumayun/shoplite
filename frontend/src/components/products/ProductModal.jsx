@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 
@@ -101,7 +101,7 @@ export const ProductModal = ({ isOpen, onClose, onSave, product = null }) => {
     >
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
-          <div className="form-group" style={{ gridColumn: 'span 2' }}>
+          <div className="form-group col-span-2">
             <label className="form-label">Product Name *</label>
             <input
               type="text"
@@ -186,7 +186,7 @@ export const ProductModal = ({ isOpen, onClose, onSave, product = null }) => {
             />
           </div>
 
-          <div className="form-group" style={{ gridColumn: 'span 2' }}>
+          <div className="form-group col-span-2">
             <label className="form-label">Product Image URL</label>
             <input
               type="url"
@@ -208,7 +208,7 @@ export const ProductModal = ({ isOpen, onClose, onSave, product = null }) => {
             )}
           </div>
 
-          <div className="form-group" style={{ gridColumn: 'span 2' }}>
+          <div className="form-group col-span-2">
             <label className="form-label">Description</label>
             <textarea
               rows={3}

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   PieChart,
   Pie,
@@ -23,8 +23,8 @@ export const HttpStatusPieChart = ({ data = [] }) => {
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', height: 260 }}>
-        <div style={{ flex: 1, height: '100%' }}>
+      <div className="http-pie-chart-wrapper" style={{ display: 'flex', alignItems: 'center', minHeight: 260 }}>
+        <div style={{ flex: 1, height: 260, minWidth: 0 }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -54,7 +54,7 @@ export const HttpStatusPieChart = ({ data = [] }) => {
           </ResponsiveContainer>
         </div>
 
-        <div style={{ width: 140, display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.78rem' }}>
+        <div className="http-pie-legend" style={{ width: 140, display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.78rem', flexShrink: 0 }}>
           {data.map((item, idx) => (
             <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
